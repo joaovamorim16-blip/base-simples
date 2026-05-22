@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>inclui+ – Nunca é tarde para aprender</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1e6e45;
+    --green-light: #2d8f5a;
+    --green-pale: #e8f5ee;
+    --green-mid: #c2e0cd;
+    --text: #1a2820;
+    --muted: #5a6e62;
+    --white: #ffffff;
+    --cream: #f7faf8;
+    --border: #d0e4d8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 68px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(30,110,69,.06);
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 18px;
+  }
+  .logo-text { line-height: 1.15; }
+  .logo-text strong {
+    display: block;
+    font-family: 'Fraunces', serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--green);
+  }
+  .logo-text span { font-size: .72rem; color: var(--muted); }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: .88rem; font-weight: 500;
+    color: var(--text); transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+
+  .nav-actions { display: flex; align-items: center; gap: 14px; }
+  .btn-outline {
+    padding: 8px 18px;
+    border: 1.5px solid var(--green);
+    border-radius: 50px;
+    background: none;
+    font-size: .85rem; font-weight: 600;
+    color: var(--green);
+    cursor: pointer; transition: all .2s;
+  }
+  .btn-outline:hover { background: var(--green-pale); }
+  .btn-solid {
+    padding: 9px 22px;
+    background: var(--green);
+    border: none; border-radius: 50px;
+    font-size: .85rem; font-weight: 600;
+    color: var(--white);
+    cursor: pointer; transition: background .2s, transform .15s;
+  }
+  .btn-solid:hover { background: var(--green-light); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 5rem 5vw 4rem;
+    background: var(--cream);
+    min-height: 92vh;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 560px; height: 560px;
+    background: radial-gradient(circle, var(--green-mid) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: pulse 6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); opacity: .5; }
+    50% { transform: scale(1.08); opacity: .8; }
+  }
+
+  .hero-copy { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green-pale);
+    border: 1px solid var(--green-mid);
+    border-radius: 50px;
+    padding: 5px 14px;
+    font-size: .78rem; font-weight: 600;
+    color: var(--green);
+    margin-bottom: 1.4rem;
+    animation: fadeUp .7s ease both;
+  }
+  .hero-eyebrow span { font-size: 16px; }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+    font-weight: 900; line-height: 1.08;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+    animation: fadeUp .7s .1s ease both;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--green);
+    position: relative;
+  }
+  h1 em::after {
+    content: '';
+    position: absolute; left: 0; bottom: 4px;
+    width: 100%; height: 6px;
+    background: var(--green-mid);
+    border-radius: 3px;
+    z-index: -1;
+  }
+
+  .hero-desc {
+    font-size: 1rem; color: var(--muted);
+    line-height: 1.65; max-width: 440px;
+    margin-bottom: 2rem;
+    animation: fadeUp .7s .2s ease both;
+  }
+
+  .hero-buttons {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .btn-hero {
+    padding: 14px 30px;
+    border-radius: 50px; font-size: .95rem; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary {
+    background: var(--green); color: var(--white); border: none;
+  }
+  .btn-primary:hover { background: var(--green-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(30,110,69,.25); }
+  .btn-secondary {
+    background: none; color: var(--green);
+    border: 1.5px solid var(--green-mid);
+  }
+  .btn-secondary:hover { background: var(--green-pale); }
+
+  /* badges */
+  .hero-badges {
+    display: flex; flex-direction: column; gap: 12px;
+    position: relative; z-index: 1;
+    animation: fadeLeft .8s .2s ease both;
+  }
+  .badge {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 14px;
+    box-shadow: 0 4px 14px rgba(30,110,69,.07);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .badge:hover { transform: translateX(6px); box-shadow: 0 6px 20px rgba(30,110,69,.13); }
+  .badge-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--green-pale);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .badge-text strong { display: block; font-size: .9rem; font-weight: 600; }
+  .badge-text span { font-size: .78rem; color: var(--muted); }
+
+  /* person card */
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .person-card {
+    background: linear-gradient(145deg, var(--green-pale), var(--green-mid));
+    border-radius: 32px;
+    width: 340px; height: 420px;
+    display: flex; align-items: flex-end; justify-content: center;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(30,110,69,.22);
+    animation: fadeUp .9s .1s ease both;
+  }
+  .person-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 16px;
+  }
+  .person-circle {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px; color: var(--white);
+  }
+  .person-card-label {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: .82rem; font-weight: 600;
+    color: var(--green);
+    box-shadow: 0 4px 14px rgba(0,0,0,.1);
+  }
+  .floating-tag {
+    position: absolute;
+    background: var(--white);
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-size: .78rem; font-weight: 600;
+    box-shadow: 0 4px 14px rgba(0,0,0,.1);
+    white-space: nowrap;
+  }
+  .tag-top { top: 28px; right: -18px; color: var(--green); }
+  .tag-bot { bottom: 90px; left: -24px; color: var(--text); }
+
+  /* ─── SERVICES BAR ─── */
+  .services-bar {
+    background: var(--green);
+    padding: 2.2rem 5vw;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.5rem;
+  }
+  .service-item {
+    display: flex; align-items: center; gap: 14px;
+    cursor: pointer;
+    transition: transform .2s;
+  }
+  .service-item:hover { transform: translateY(-3px); }
+  .service-item-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: rgba(255,255,255,.15);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; color: var(--white);
+  }
+  .service-item-text strong { display: block; font-size: .88rem; font-weight: 600; color: var(--white); }
+  .service-item-text span { font-size: .75rem; color: rgba(255,255,255,.7); }
+
+  /* ─── SECTION GENERIC ─── */
+  section { padding: 5rem 5vw; }
+  .section-tag {
+    display: inline-block;
+    background: var(--green-pale);
+    color: var(--green);
+    font-size: .75rem; font-weight: 700;
+    letter-spacing: .06em; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 50px;
+    margin-bottom: .9rem;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 800; line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-desc { font-size: .97rem; color: var(--muted); line-height: 1.6; max-width: 520px; }
+
+  /* ─── COURSES ─── */
+  .courses-section { background: var(--cream); }
+  .courses-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .course-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+    cursor: pointer;
+  }
+  .course-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(30,110,69,.14); }
+  .course-thumb {
+    height: 140px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px;
+  }
+  .course-body { padding: 20px; }
+  .course-cat {
+    font-size: .72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--green);
+    margin-bottom: 6px;
+  }
+  .course-title { font-family: 'Fraunces', serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+  .course-meta { display: flex; gap: 14px; font-size: .78rem; color: var(--muted); }
+
+  /* ─── HOW IT WORKS ─── */
+  .how-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center; margin-top: 3rem;
+  }
+  .steps { display: flex; flex-direction: column; gap: 1.8rem; }
+  .step { display: flex; gap: 1.2rem; align-items: flex-start; }
+  .step-num {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--green);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 800;
+    color: var(--white);
+  }
+  .step-text h4 { font-size: .95rem; font-weight: 700; margin-bottom: 4px; }
+  .step-text p { font-size: .85rem; color: var(--muted); line-height: 1.55; }
+  .how-visual {
+    background: linear-gradient(135deg, var(--green-pale), var(--green-mid));
+    border-radius: 28px; height: 340px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 80px;
+    box-shadow: 0 12px 40px rgba(30,110,69,.15);
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials-section { background: var(--green); }
+  .testimonials-section .section-tag { background: rgba(255,255,255,.15); color: var(--white); }
+  .testimonials-section .section-title { color: var(--white); }
+  .testimonials-section .section-desc { color: rgba(255,255,255,.7); }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 2.5rem;
+  }
+  .testimonial-card {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 18px; padding: 24px;
+    transition: background .2s;
+  }
+  .testimonial-card:hover { background: rgba(255,255,255,.17); }
+  .stars { color: #ffd166; font-size: 1rem; margin-bottom: 12px; letter-spacing: 2px; }
+  .testimonial-text { font-size: .88rem; color: rgba(255,255,255,.85); line-height: 1.65; margin-bottom: 16px; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--green-light); font-size: 20px;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid rgba(255,255,255,.3);
+  }
+  .author-info strong { display: block; font-size: .85rem; color: var(--white); }
+  .author-info span { font-size: .75rem; color: rgba(255,255,255,.6); }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    text-align: center; background: var(--cream);
+    padding: 6rem 5vw;
+  }
+  .cta-section .section-title { max-width: 560px; margin: 0 auto 1rem; }
+  .cta-section .section-desc { margin: 0 auto 2.2rem; text-align: center; }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,.75);
+    padding: 3.5rem 5vw 2rem;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2.5rem; margin-bottom: 2.5rem;
+  }
+  .footer-brand .logo-text strong { color: var(--white); }
+  .footer-brand .logo-text span { color: rgba(255,255,255,.5); }
+  .footer-tagline { font-size: .85rem; color: rgba(255,255,255,.55); margin-top: 10px; line-height: 1.6; }
+  footer h5 { font-size: .85rem; font-weight: 700; color: var(--white); margin-bottom: 14px; }
+  footer ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  footer ul li a { text-decoration: none; font-size: .83rem; color: rgba(255,255,255,.55); transition: color .2s; }
+  footer ul li a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding-top: 1.4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .78rem; color: rgba(255,255,255,.4); flex-wrap: wrap; gap: .5rem;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 3rem; }
+    .hero-visual { display: none; }
+    .hero-badges { flex-direction: row; flex-wrap: wrap; }
+    .badge { flex: 1 1 180px; }
+    .services-bar { grid-template-columns: repeat(2, 1fr); }
+    .service-item:last-child { display: none; }
+    .how-grid { grid-template-columns: 1fr; }
+    .how-visual { display: none; }
+    .testimonials-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .services-bar { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">💚</div>
+    <div class="logo-text">
+      <strong>inclui+</strong>
+      <span>Nunca é tarde para aprender</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Início</a></li>
+    <li><a href="#">Sobre</a></li>
+    <li><a href="#">Cursos</a></li>
+    <li><a href="#">Oficinas</a></li>
+    <li><a href="#">Eventos</a></li>
+    <li><a href="#">Contato</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-outline">♿ Acessibilidade</button>
+    <button class="btn-solid">Quero participar</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-copy">
+    <div class="hero-eyebrow"><span>✨</span> Educação digital para todos</div>
+    <h1>Nunca é tarde para aprender <em>algo novo</em>.</h1>
+    <p class="hero-desc">Cursos e oficinas para idosos que desejam se conectar e aproveitar o melhor do mundo digital. Com carinho, paciência e do seu jeito.</p>
+    <div class="hero-buttons">
+      <a href="#" class="btn-hero btn-primary">📚 Conheça os cursos</a>
+      <a href="#" class="btn-hero btn-secondary">💬 Fale conosco</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div style="position:relative;">
+      <div class="person-card">
+        <div class="person-placeholder">
+          <div class="person-circle">👴</div>
+          <div class="person-card-label">Aprendendo com alegria!</div>
+        </div>
+      </div>
+      <div class="floating-tag tag-top">💻 Online e presencial</div>
+      <div class="floating-tag tag-bot"></div>
+    </div>
+  </div>
+
+  <div class="hero-badges">
+    <div class="badge"><div class="badge-icon">🎯</div><div class="badge-text"><strong>Fácil de aprender</strong><span>Passo a passo tranquilo</span></div></div>
+    <div class="badge"><div class="badge-icon">🤝</div><div class="badge-text"><strong>Apoio sempre</strong><span>Quando você precisar</span></div></div>
+    <div class="badge"><div class="badge-icon">👥</div><div class="badge-text"><strong>Turmas pequenas</strong><span>Atenção individual</span></div></div>
+    <div class="badge"><div class="badge-icon">🏡</div><div class="badge-text"><strong>Ambiente acolhedor</strong><span>Sinta-se em casa</span></div></div>
+  </div>
+</section>
+
+<!-- SERVICES BAR -->
+<div class="services-bar">
+  <div class="service-item"><div class="service-item-icon">📱</div><div class="service-item-text"><strong>Celular e aplicativos</strong><span>WhatsApp, fotos e mais</span></div></div>
+  <div class="service-item"><div class="service-item-icon">🔒</div><div class="service-item-text"><strong>Internet e segurança</strong><span>Navegar com confiança</span></div></div>
+  <div class="service-item"><div class="service-item-icon">👨‍👩‍👧</div><div class="service-item-text"><strong>Comunicação com a família</strong><span>Videochamadas e chats</span></div></div>
+  <div class="service-item"><div class="service-item-icon">💳</div><div class="service-item-text"><strong>Serviços online do dia a dia</strong><span>Bancos, compras e saúde</span></div></div>
+  <div class="service-item"><div class="service-item-icon">😄</div><div class="service-item-text"><strong>Entretenimento e lazer</strong><span>Filmes, músicas e jogos</span></div></div>
+</div>
+
+<!-- COURSES -->
+<section class="courses-section">
+  <div class="courses-header">
+    <div>
+      <div class="section-tag">Nossos Cursos</div>
+      <h2 class="section-title">Aprenda no seu ritmo</h2>
+    </div>
+    <a href="#" class="btn-hero btn-secondary" style="white-space:nowrap;">Ver todos os cursos →</a>
+  </div>
+  <div class="courses-grid">
+    <div class="course-card">
+      <div class="course-thumb" style="background:#e8f5ee;">📱</div>
+      <div class="course-body">
+        <div class="course-cat">Iniciante</div>
+        <div class="course-title">Primeiros passos com o celular</div>
+        <div class="course-meta"><span></span><span></span></div>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-thumb" style="background:#fef3e2;">💬</div>
+      <div class="course-body">
+        <div class="course-cat">Comunicação</div>
+        <div class="course-title">WhatsApp e videochamadas</div>
+        <div class="course-meta"><span</span><span</span></div>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-thumb" style="background:#e8f0fe;">🌐</div>
+      <div class="course-body">
+        <div class="course-cat">Internet</div>
+        <div class="course-title">Navegando com segurança</div>
+        <div class="course-meta"><span></span><span></span></div>
+      </div>
+    </div>
+    <div class="course-card">
+      <div class="course-thumb" style="background:#fce8f3;">💳</div>
+      <div class="course-body">
+        <div class="course-cat">Finanças</div>
+        <div class="course-title">Banco digital e Pix</div>
+        <div class="course-meta"><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="section-tag">Como funciona</div>
+  <h2 class="section-title">Simples e acolhedor</h2>
+  <p class="section-desc">Cada passo foi pensado para que você se sinta seguro e confiante no seu aprendizado.</p>
+  <div class="how-grid">
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text"><h4>Escolha seu curso</h4><p>Veja nossa grade e encontre o tema que mais te interessa no momento.</p></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text"><h4>Faça a inscrição</h4><p>Pelo telefone, WhatsApp ou pessoalmente — do jeito que for mais fácil para você.</p></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text"><h4>Aprenda com calma</h4><p>Turmas pequenas, professores pacientes e material em letras grandes.</p></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text"><h4>Aplique na prática</h4><p>Exercícios do dia a dia para você usar o que aprendeu com confiança.</p></div></div>
+    </div>
+    <div class="how-visual">🎓</div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-tag">Depoimentos</div>
+  <h2 class="section-title">O que nossos alunos dizem</h2>
+  <p class="section-desc">Histórias reais de quem transformou sua relação com a tecnologia.</p>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Aprendi a fazer videochamada com minha filha que mora em outro estado. Agora a gente se fala toda semana. Não tem preço!"</p>
+      <div class="testimonial-author"><div class="avatar">👵</div><div class="author-info"><strong>Maria das Graças, 72</strong><span>Aluna desde 2024</span></div></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Tinha muito medo de cair em golpe na internet. Depois do curso, me sinto seguro pra usar o celular e até faço Pix sozinho."</p>
+      <div class="testimonial-author"><div class="avatar">👴</div><div class="author-info"><strong>José Carlos, 68</strong><span>Aluno desde 2025</span></div></div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Os professores têm uma paciência enorme. Repetem quantas vezes for preciso sem reclamar. Me senti muito bem-vinda."</p>
+      <div class="testimonial-author"><div class="avatar">👩‍🦳</div><div class="author-info"><strong>Terezinha, 75</strong><span>Aluna desde 2024</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-tag">Comece hoje</div>
+  <h2 class="section-title">Pronto para dar o primeiro passo?</h2>
+  <p class="section-desc">Junte-se a mais de 1.200 alunos que já descobriram que nunca é tarde para aprender algo novo.</p>
+  <div class="cta-buttons">
+    <a href="#" class="btn-hero btn-primary">🚀 Quero participar</a>
+    <a href="#" class="btn-hero btn-secondary">📞 Ligar agora</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo"><div class="logo-icon">💚</div><div class="logo-text"><strong>Saber Digital</strong><span>Nunca é tarde para aprender</span></div></div>
+      <p class="footer-tagline">Conectando gerações e transformando<br>vidas através da educação digital.</p>
+    </div>
+    <div>
+      <h5>Navegação</h5>
+      <ul>
+        <li><a href="#">Início</a></li>
+        <li><a href="#">Sobre nós</a></li>
+        <li><a href="#">Cursos</a></li>
+        <li><a href="#">Oficinas</a></li>
+        <li><a href="#">Eventos</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Suporte</h5>
+      <ul>
+        <li><a href="#">Contato</a></li>
+        <li><a href="#">Perguntas frequentes</a></li>
+        <li><a href="#">Acessibilidade</a></li>
+        <li><a href="#">Política de privacidade</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contato</h5>
+      <ul>
+        <li><a href="#">📞 (11) 9 9999-0000</a></li>
+        <li><a href="#">💬 WhatsApp</a></li>
+        <li><a href="#">📧 contato@saberdigital.com.br</a></li>
+        <li><a href="#">📍 São Paulo, SP</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Saber Digital. Todos os direitos reservados.</span>
+    <span>Feito com 💚 para a melhor idade</span>
+  </div>
+</footer>
+
+</body>
+</html>
